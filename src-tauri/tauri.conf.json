@@ -1,0 +1,82 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Silvia",
+  "version": "0.1.0",
+  "identifier": "com.silvia.commcp",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "settings",
+        "url": "/settings",
+        "title": "Silvia",
+        "width": 920,
+        "height": 640,
+        "minWidth": 760,
+        "minHeight": 540,
+        "decorations": true,
+        "transparent": false,
+        "resizable": true,
+        "visible": false,
+        "center": true,
+        "dragDropEnabled": false
+      },
+      {
+        "label": "overlay",
+        "url": "/overlay",
+        "title": "",
+        "width": 420,
+        "height": 240,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "resizable": false,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPDATA/silvia-com-mcp/stickers/**",
+          "$APPDATA/silvia-com-mcp/sounds/**",
+          "**/silvia-com-mcp/stickers/**",
+          "**/silvia-com-mcp/sounds/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../mcp-bridge/dist/index.js": "mcp-bridge/index.js"
+    },
+    "publisher": "Tan",
+    "shortDescription": "Silvia overlay companion for Claude Desktop (MCP)",
+    "longDescription": "Silvia is a tray-only Windows app that exposes a single MCP tool, Message, to Claude Desktop. Claude calls Message; Silvia draws a small overlay in the corner of your screen with a sticker, an optional bubble of text, and an optional sound effect from the local Sound Library.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false,
+        "languages": ["English"]
+      }
+    }
+  }
+}

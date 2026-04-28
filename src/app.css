@@ -1,0 +1,117 @@
+/* Design tokens — see spec §9. Per-theme colors live in [data-theme="..."] blocks. */
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-8: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --font-display: 'Fraunces', 'Cormorant Garamond', serif;
+  --font-body: 'Inter Tight', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0);
+
+  --text-scale: 1;
+  --ui-scale: 1;
+}
+
+[data-theme="silvia-dark"] {
+  --bg: #0e0e12;
+  --surface: #16161c;
+  --surface-2: #1d1d24;
+  --border: #2a2a33;
+  --text: #f4ece0;
+  --text-dim: #a8a39a;
+  --accent: #c8a96a;
+  --accent-soft: #c8a96a33;
+  --bubble-bg: #1a1a1f;
+  --bubble-text: #f4ece0;
+}
+
+[data-theme="silvia-light"] {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f2ede4;
+  --border: #e2dccf;
+  --text: #1a1a1f;
+  --text-dim: #6b6258;
+  --accent: #a07c3a;
+  --accent-soft: #a07c3a22;
+  --bubble-bg: #ffffff;
+  --bubble-text: #1a1a1f;
+}
+
+[data-theme="claude-warm"] {
+  --bg: #f5f0e6;
+  --surface: #fbf6ec;
+  --surface-2: #ebe2d2;
+  --border: #d8cbb3;
+  --text: #2b1f12;
+  --text-dim: #6b5a44;
+  --accent: #cc785c;
+  --accent-soft: #cc785c22;
+  --bubble-bg: #fbf6ec;
+  --bubble-text: #2b1f12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: calc(14px * var(--text-scale));
+  line-height: 1.5;
+  color: var(--text);
+  /* Background is set per-route, NOT here. The overlay window has
+     `transparent: true` in tauri.conf.json — if we paint an opaque
+     `--bg` on body globally, the entire overlay viewport becomes a
+     solid dark rectangle and the transparent-window flag does nothing.
+     The settings page sets its own `background: var(--bg)` via
+     `:global(html, body)` in `routes/settings/+page.svelte`. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Phase 11 polish: focus visibility everywhere. Default outline is invisible
+   on dark backgrounds; the accent ring keeps keyboard nav legible without
+   stomping the per-component hover styling. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline-offset: 2px;
+}
+
+/* Reduced motion: respect user preference, kill the long-distance animations
+   while keeping the interaction feedback (color shifts) intact. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
